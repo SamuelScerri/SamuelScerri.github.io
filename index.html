@@ -9,14 +9,6 @@
 </head>
 
 <body>
-    <template id="info-forecast-template">
-        <p>Now</p>
-        <svg width="16" height="16">
-            <circle cx="8" cy="8" r="8" fill="#FFC000" />
-        </svg>
-        <p>30</p>
-    </template>
-
     <template id="weather-template">
         <p class="opaque">Hourly forecasts</p>
         <div class="forecasts">
@@ -51,22 +43,8 @@
         </div>
     </div>
 
-
+    <script src="loader.js"></script>
     <script>
-        "use strict"
-
-        customElements.define(
-            "hourly-forecast",
-            class extends HTMLElement {
-                constructor() {
-                    super();
-                    this.appendChild(document.importNode(document.getElementById(
-                        "info-forecast-template",
-                    ).content, true));
-                }
-            },
-        );
-
         customElements.define(
             "weather-template",
             class extends HTMLElement {
