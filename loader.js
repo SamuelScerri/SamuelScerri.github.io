@@ -2,7 +2,18 @@ async function registerComponent(url, name) {
     if (customElements.get(name)) return;
 
     const response = await fetch(url);
-    const template = new DOMParser().parseFromString(await response.text(), "text/html").querySelector("template").content;
+    const dom = new DOMParser().parseFromString(await response.text(), "text/html")
+    const template = dom.querySelector("template").content;
+
+    let Logic;
+
+    try {
+        const module = await import(`./logic/${name}.js`);
+        Logic = module.default;
+    } catch (error) {
+        console.warn(`No logic module found for ${name}.`);
+    }
+
     await registerComponents(template);
 
     if (customElements.get(name)) return;
@@ -11,6 +22,9 @@ async function registerComponent(url, name) {
         class extends HTMLElement {
             connectedCallback() {
                 this.appendChild(document.importNode(template, true));
+                if (Logic) {
+                    this.logic = new Logic(this);
+                }
             }
         }
     );
