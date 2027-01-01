@@ -1,12 +1,12 @@
 "use strict";
 
-async function loadForecastTemplate() {
-    const response = await fetch("components/info-forecast-template.html");
-    const template = new DOMParser().parseFromString(await response.text(), "text/html").querySelector('template');
+async function registerComponent(url, name) {
+    if (!customElements.get(name)) {
+        const response = await fetch(url);
+        const template = new DOMParser().parseFromString(await response.text(), "text/html").querySelector('template');
 
-    if (!customElements.get("hourly-forecast")) {
         customElements.define(
-            "hourly-forecast",
+            name,
             class extends HTMLElement {
                 connectedCallback() {
                     if (this.dataset.loaded) return;
@@ -17,4 +17,5 @@ async function loadForecastTemplate() {
     }
 }
 
-loadForecastTemplate();
+registerComponent("components/info-forecast-template.html", "hourly-forecast");
+registerComponent("components/weather-template.html", "weather-template");

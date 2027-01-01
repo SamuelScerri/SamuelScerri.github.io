@@ -9,22 +9,6 @@
 </head>
 
 <body>
-    <template id="weather-template">
-        <p class="opaque">Hourly forecasts</p>
-        <div class="forecasts">
-            <hourly-forecast></hourly-forecast>
-            <hourly-forecast></hourly-forecast>
-            <hourly-forecast></hourly-forecast>
-            <hourly-forecast></hourly-forecast>
-            <hourly-forecast></hourly-forecast>
-            <hourly-forecast></hourly-forecast>
-            <hourly-forecast></hourly-forecast>
-            <hourly-forecast></hourly-forecast>
-            <hourly-forecast></hourly-forecast>
-            <hourly-forecast></hourly-forecast>
-        </div>
-    </template>
-
     <div class="gradient">
         <div class="content" id="content">
             <div class="time">
@@ -44,19 +28,6 @@
     </div>
 
     <script src="loader.js"></script>
-    <script>
-        customElements.define(
-            "weather-template",
-            class extends HTMLElement {
-                constructor() {
-                    super();
-                    this.appendChild(document.importNode(document.getElementById(
-                        "weather-template",
-                    ).content, true));
-                }
-            }
-        )
-    </script>
 </body>
 
 </html>
