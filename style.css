@@ -70,7 +70,7 @@ p {
     align-items: end;
 }
 
-.current-forecast {
+current-forecast {
     width: 256px;
 }
 
@@ -90,7 +90,7 @@ p {
     flex-grow: 1;
 }
 
-hourly-forecast {
+info-forecast {
     display: flex;
     flex-direction: column;
     flex-grow: 1;
@@ -99,7 +99,7 @@ hourly-forecast {
     align-items: center;
 }
 
-weather-template {
+hourly-forecast {
     box-sizing: border-box;
     background-color: rgb(255, 255, 255, 25%);
     backdrop-filter: blur(16px);

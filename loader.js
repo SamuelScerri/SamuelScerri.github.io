@@ -1,21 +1,27 @@
-"use strict";
-
 async function registerComponent(url, name) {
-    if (!customElements.get(name)) {
-        const response = await fetch(url);
-        const template = new DOMParser().parseFromString(await response.text(), "text/html").querySelector('template');
+    if (customElements.get(name)) return;
 
-        customElements.define(
-            name,
-            class extends HTMLElement {
-                connectedCallback() {
-                    if (this.dataset.loaded) return;
-                    this.appendChild(document.importNode(template.content, true));
-                }
+    const response = await fetch(url);
+    const template = new DOMParser().parseFromString(await response.text(), "text/html").querySelector("template").content;
+    await registerComponents(template);
+
+    if (customElements.get(name)) return;
+    customElements.define(
+        name,
+        class extends HTMLElement {
+            connectedCallback() {
+                this.appendChild(document.importNode(template, true));
             }
-        );
+        }
+    );
+}
+
+async function registerComponents(root) {
+    for (const el of root.querySelectorAll("*")) {
+        if (el.localName.includes("-") && !customElements.get(el.localName)) {
+            await registerComponent(`components/${el.localName}.html`, el.localName);
+        }
     }
 }
 
-registerComponent("components/info-forecast-template.html", "hourly-forecast");
-registerComponent("components/weather-template.html", "weather-template");
+registerComponents(document)
