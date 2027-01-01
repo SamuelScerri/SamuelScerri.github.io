@@ -1,0 +1,139 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 1px;
+    overflow: clip;
+    background: url("public/wallpaper.jpg") center / cover fixed no-repeat;
+}
+
+@view-transition {
+    navigation: auto;
+}
+
+@keyframes fade-in {
+    from {
+        translate: 0% 100%;
+        scale: 0% 500%;
+    }
+
+    to {
+        scale: 100% 100%;
+    }
+}
+
+@keyframes blur-in {
+    from {
+        scale: 250% 500%;
+        filter: blur(128px)
+    }
+}
+
+.blur-in {
+    animation: 2.5s cubic-bezier(0, 0, 0, 1) blur-in;
+}
+
+.fade-in {
+    transform-origin: top;
+    animation: 2.5s cubic-bezier(0, 0, 0, 1) fade-in;
+}
+
+h1 {
+    margin: 0;
+    font-weight: bolder;
+    font-size: 128px;
+    color: white;
+}
+
+h2 {
+    margin: 0;
+    font-weight: bolder;
+    font-size: 64px;
+    color: white;
+}
+
+h3 {
+    margin: 0;
+    font-weight: normal;
+    font-size: 32px;
+    opacity: 75%;
+    color: white;
+}
+
+p {
+    margin: 0;
+    color: white;
+    letter-spacing: 0.05px;
+}
+
+.gradient {
+    background: linear-gradient(to bottom, transparent, rgb(0, 0, 0, 75%));
+    height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.content {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 960px;
+    min-height: 540px;
+    max-width: 1280px;
+    max-height: 720px;
+    flex-grow: 1;
+    height: 100%;
+    padding: 64px;
+    justify-content: space-between;
+}
+
+.time {
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+}
+
+.current-forecast {
+    width: 256px;
+}
+
+.opaque {
+    opacity: 50%;
+}
+
+.weather {
+    display: flex;
+    gap: 32px;
+}
+
+.forecasts {
+    display: flex;
+    flex-direction: row;
+    align-items: start;
+    flex-grow: 1;
+}
+
+hourly-forecast {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    height: 100%;
+    justify-content: space-between;
+    align-items: center;
+}
+
+weather-template {
+    box-sizing: border-box;
+    background-color: rgb(255, 255, 255, 25%);
+    backdrop-filter: blur(16px);
+    flex-grow: 1;
+    height: 155px;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    gap: 16px;
+    view-transition-name: weather;
+}

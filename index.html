@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="preload" as="image" href="public/wallpaper.jpg">
+    <link href="style.css" rel="stylesheet">
+</head>
+
+<body>
+    <template id="info-forecast-template">
+        <p>Now</p>
+        <svg width="16" height="16">
+            <circle cx="8" cy="8" r="8" fill="#FFC000" />
+        </svg>
+        <p>30</p>
+    </template>
+
+    <template id="weather-template">
+        <p class="opaque">Hourly forecasts</p>
+        <div class="forecasts">
+            <hourly-forecast></hourly-forecast>
+            <hourly-forecast></hourly-forecast>
+            <hourly-forecast></hourly-forecast>
+            <hourly-forecast></hourly-forecast>
+            <hourly-forecast></hourly-forecast>
+            <hourly-forecast></hourly-forecast>
+            <hourly-forecast></hourly-forecast>
+            <hourly-forecast></hourly-forecast>
+            <hourly-forecast></hourly-forecast>
+            <hourly-forecast></hourly-forecast>
+        </div>
+    </template>
+
+    <div class="gradient">
+        <div class="content" id="content">
+            <div class="time">
+                <h3>Thursday, December 31</h3>
+                <h1 id="time"><span>1</span><span>2</span><span>:</span><span>3</span><span>0</span></h1>
+                <a href="desktop.html">Welcome, click to log in and look at my portfolio!</a>
+            </div>
+            <div class="weather">
+                <div class="current-forecast">
+                    <h3>Singapore</h3>
+                    <h2>30°</h2>
+                    <h3>Mostly clear</h3>
+                </div>
+                <weather-template></weather-template>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        "use strict"
+
+        customElements.define(
+            "hourly-forecast",
+            class extends HTMLElement {
+                constructor() {
+                    super();
+                    this.appendChild(document.importNode(document.getElementById(
+                        "info-forecast-template",
+                    ).content, true));
+                }
+            },
+        );
+
+        customElements.define(
+            "weather-template",
+            class extends HTMLElement {
+                constructor() {
+                    super();
+                    this.appendChild(document.importNode(document.getElementById(
+                        "weather-template",
+                    ).content, true));
+                }
+            }
+        )
+    </script>
+</body>
+
+</html>
