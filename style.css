@@ -72,6 +72,7 @@ p {
 
 current-forecast {
     width: 256px;
+    view-transition-name: weather;
 }
 
 .opaque {
@@ -101,8 +102,7 @@ info-forecast {
 
 hourly-forecast {
     box-sizing: border-box;
-    background-color: rgb(255, 255, 255, 25%);
-    backdrop-filter: blur(16px);
+    background-color: rgb(0, 0, 0, 100%);
     flex-grow: 1;
     height: 155px;
     border-radius: 16px;
@@ -110,7 +110,7 @@ hourly-forecast {
     flex-direction: column;
     padding: 16px;
     gap: 16px;
-    view-transition-name: weather;
+    view-transition-name: hourly;
 }
 
 ::view-transition-group(weather) {
@@ -129,6 +129,26 @@ hourly-forecast {
 }
 
 ::view-transition-new(weather) {
+    animation-name: weather-in;
+}
+
+::view-transition-group(hourly) {
+    animation-duration: 0.5s;
+    animation-delay: 64ms;
+    animation-timing-function: cubic-bezier(0.5, 0, 0, 1);
+}
+
+::view-transition-old(hourly),
+::view-transition-new(hourly) {
+    animation-duration: 0.25s;
+    animation-timing-function: cubic-bezier(0.5, 0, 0, 1);
+}
+
+::view-transition-old(hourly) {
+    animation-name: weather-out;
+}
+
+::view-transition-new(hourly) {
     animation-name: weather-in;
 }
 
